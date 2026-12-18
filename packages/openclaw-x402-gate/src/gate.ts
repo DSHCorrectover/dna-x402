@@ -200,7 +200,7 @@ export function verifyPaymentSignature(proof: {
     if (publicKey.length !== 32) return false;
     const sigBytes = decodeSignatureBytes(proof.signature);
     if (!sigBytes) return false;
-    return ed25519.verify(sigBytes, paymentSignatureMessage(proof), publicKey);
+    return ed25519.verify(sigBytes, paymentSignatureMessage(proof), publicKey, { zip215: false });;
   } catch {
     return false;
   }
